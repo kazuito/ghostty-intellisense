@@ -23,18 +23,23 @@ jobs:
         with:
           bun-version-file: package.json
 
+      # vsce 4 requires Node >= 22
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - run: bun install --frozen-lockfile
 
       - name: Bundle
         run: bun run bundle
 
       - name: Package
-        run: bunx @vscode/vsce package --no-dependencies --out ghostty.vsix
+        run: bunx @vscode/vsce@4.1.1 package --no-dependencies --out ghostty.vsix
 
+      # OIDC trusted publishing; the Marketplace policy is bound to this
+      # workflow's filename, so renaming publish.yml breaks it.
       - name: Publish to VS Code Marketplace
-        run: bunx @vscode/vsce publish --no-dependencies --packagePath ghostty.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: bunx @vscode/vsce@4.1.1 publish --oidc --no-dependencies --packagePath ghostty.vsix
 
       # OIDC trusted publishing; the Open VSX registration is bound to this
       # workflow's filename, so renaming publish.yml breaks it.
