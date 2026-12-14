@@ -5,7 +5,6 @@
 [![Install on VS Code](https://img.shields.io/badge/Install%20on%20VS%20Code-000000?style=flat)](https://marketplace.visualstudio.com/items?itemName=kazuito.ghostty)
 [![GitHub Repo stars](https://img.shields.io/github/stars/kazuito/ghostty-intellisense?style=flat&logo=github&labelColor=000&color=000)](https://github.com/kazuito/ghostty-intellisense)
 
-
 VS Code language support for [Ghostty](https://ghostty.org) configuration
 files.
 
