@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/test.tsbuildinfo",
+    "noEmit": true,
+    "types": ["bun"]
+  },
+  "include": [
+    "unit/**/*",
+    "integration/**/*",
+    "ghostty.ts",
+    "ghostty-pin.json",
+    "../scripts/gen-config.ts"
+  ],
+  "references": [{ "path": "../src" }]
+}

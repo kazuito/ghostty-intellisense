@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../node_modules/.tmp/e2e.tsbuildinfo",
+    "noEmit": true,
+    "types": ["node", "mocha"]
+  },
+  "include": ["**/*", "../ghostty.ts", "../ghostty-pin.json"],
+  "references": [{ "path": "../../src" }]
+}

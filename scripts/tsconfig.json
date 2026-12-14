@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../node_modules/.tmp/scripts.tsbuildinfo",
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "**/*",
+    "../rolldown.config.ts",
+    "../test/ghostty.ts",
+    "../test/ghostty-pin.json"
+  ],
+  "references": [{ "path": "../src" }]
+}
